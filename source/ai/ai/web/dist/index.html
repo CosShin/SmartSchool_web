@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Smart Classroom · Camera trực tiếp</title>
+  <link rel="stylesheet" href="/dashboard/assets/dashboard.css">
+  <script defer src="/dashboard/assets/vendor/mediamtx-reader.js"></script>
+  <script defer src="/dashboard/assets/dashboard.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/dashboard" aria-label="Smart Classroom">
+        <span class="brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="13" rx="3"/><path d="M8 21h8m-4-4v4M8 9h3m-3 4h8"/></svg></span>
+        <span>Smart Classroom<small>Giám sát lớp học</small></span>
+      </a>
+      <div class="header-right"><span class="local-chip">LOCAL DEMO</span><span id="clock">--:--:--</span></div>
+    </header>
+    <main>
+      <div class="page-heading"><div><p class="eyebrow">CAMERA / TRỰC TIẾP</p><h1>Góc nhìn lớp học</h1><p class="subtitle">Video trực tiếp và kết quả nhận diện trên cùng một màn hình.</p></div><div class="room-chip"><span class="dot"></span><span id="room">Đang kết nối…</span></div></div>
+      <div class="workspace">
+        <section class="video-column" aria-label="Video camera">
+          <div class="camera-card">
+            <div class="card-heading"><div class="camera-title"><span class="live-dot"></span><strong>Camera lớp học</strong></div><span id="video-status" class="badge waiting">Đang kết nối video</span></div>
+            <div class="video-stage" id="video-stage">
+              <video id="camera-video" autoplay muted playsinline aria-label="Video trực tiếp từ camera"></video>
+              <canvas id="overlay" aria-hidden="true"></canvas>
+              <div id="video-message" class="video-message"><div class="spinner"></div><strong>Đang mở luồng camera</strong><span id="video-detail">Kết nối tới MediaMTX qua WebRTC…</span></div>
+              <span class="video-corner">LIVE <span id="video-size">—</span></span>
+            </div>
+            <div class="video-toolbar"><label class="toggle"><input id="overlay-toggle" type="checkbox" checked><span>Hiện khung nhận diện</span></label><div class="toolbar-actions"><button id="reconnect" type="button">Kết nối lại</button><button id="fullscreen" class="icon-button" type="button" aria-label="Toàn màn hình">⛶</button></div></div>
+          </div>
+          <div class="metrics"><div><span>Video trên browser</span><strong><span id="video-fps">—</span> <small>FPS</small></strong></div><div><span>Camera đầu vào AI</span><strong><span id="camera-fps">—</span> <small>FPS</small></strong></div><div><span>Xử lý YOLO</span><strong><span id="yolo-ms">—</span> <small>ms</small></strong></div><div><span>Nhận diện mặt</span><strong><span id="face-ms">—</span> <small>ms</small></strong></div></div>
+          <details class="connection-details"><summary>Chi tiết kết nối</summary><dl><dt>Video</dt><dd id="whep-url">—</dd><dt>AI metadata</dt><dd id="metadata-url">—</dd><dt>Khung đã giải mã</dt><dd id="decoded-frames">0</dd><dt>Tuổi dữ liệu AI</dt><dd id="metadata-age">—</dd></dl><p>Video đi qua MediaMTX; WebSocket chỉ truyền số người, tên và tọa độ khung.</p></details>
+        </section>
+        <aside class="sidebar">
+          <section class="summary-card"><div class="section-heading"><h2>Trong khung hình</h2><span id="ai-status" class="badge waiting">Chờ AI</span></div><div class="total"><strong id="people-count">—</strong><span>người hiện tại</span></div><div class="split-counts"><div><span class="small-dot known"></span><span>Đã nhận diện</span><strong id="known-count">—</strong></div><div><span class="small-dot unknown"></span><span>Chưa xác định</span><strong id="unknown-count">—</strong></div></div></section>
+          <section class="people-card"><div class="section-heading"><h2>Nhận diện trực tiếp</h2><span class="small-label">THEO TRACK</span></div><div id="people-list" class="people-list"><div class="empty-state"><span class="empty-symbol">◎</span><strong>Đang chờ dữ liệu</strong><p>Kết quả sẽ xuất hiện khi camera và AI kết nối.</p></div></div></section>
+          <div class="test-note"><span class="note-icon">i</span><p>Thử bước vào khung hình và quay đầu nhẹ để kiểm tra tên, bounding box và độ trễ.</p></div>
+        </aside>
+      </div>
+    </main>
+    <footer><span><span class="footer-dot"></span>Smart Classroom AI Service</span><span id="footer-status">Đang khởi tạo kết nối</span><a href="/docs" target="_blank" rel="noopener">API Docs ↗</a></footer>
+  </div>
+</body>
+</html>

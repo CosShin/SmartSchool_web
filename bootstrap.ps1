@@ -1,0 +1,97 @@
+param(
+    [ValidateSet('demo','real','stop','account','check','repair')]
+    [string]$Action = 'demo',
+    [switch]$NoBrowser,
+    [ValidateRange(0,65535)]
+    [int]$Port = 0
+)
+$ErrorActionPreference = 'Stop'
+$ProgressPreference = 'SilentlyContinue'
+$root = $PSScriptRoot
+$python = Join-Path $root 'runtime/python/python.exe'
+$launcher = Join-Path $root 'launcher.py'
+$env:PYTHONNOUSERSITE = '1'
+$env:PYTHONUTF8 = '1'
+$env:PYTHONIOENCODING = 'utf-8'
+
+function Stop-OwnedServices {
+    if ((Test-Path -LiteralPath $python) -and (Test-Path -LiteralPath (Join-Path $root 'data/processes.json'))) {
+        & $python $launcher stop
+        if ($LASTEXITCODE -ne 0) { throw 'Cannot stop this copy. Close its services before installing a runtime.' }
+    }
+}
+
+try {
+    if ($Action -eq 'stop') {
+        Stop-OwnedServices
+        exit 0
+    }
+    $manifest = Get-Content -LiteralPath (Join-Path $root 'runtime-manifest.json') -Raw | ConvertFrom-Json
+    $full = $Action -in @('real','check','repair')
+    $installed = $null
+    $marker = Join-Path $root 'runtime/install-state.json'
+    if (Test-Path -LiteralPath $marker) {
+        try { $installed = Get-Content -LiteralPath $marker -Raw | ConvertFrom-Json } catch { $installed = $null }
+    }
+    $ready = (Test-Path -LiteralPath $python) -and $installed.version -eq $manifest.version -and (-not $full -or $installed.full_ai)
+    if (-not $ready) {
+        Stop-OwnedServices
+        $asset = if ($full) { $manifest.full } else { $manifest.web }
+        $cache = Join-Path $root '.cache'
+        New-Item -ItemType Directory -Path $cache -Force | Out-Null
+        $archive = Join-Path $cache $asset.filename
+        $valid = $false
+        if (Test-Path -LiteralPath $archive) {
+            $valid = (Get-FileHash -LiteralPath $archive -Algorithm SHA256).Hash -eq $asset.sha256
+        }
+        if (-not $valid) {
+            Write-Host "Downloading $($asset.filename) ($($asset.size_mb) MB). First run only." -ForegroundColor Cyan
+            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+            $temporary = "$archive.part"
+            Invoke-WebRequest -UseBasicParsing -Uri $asset.url -OutFile $temporary -TimeoutSec 1800
+            if ((Get-FileHash -LiteralPath $temporary -Algorithm SHA256).Hash -ne $asset.sha256) {
+                throw 'Download checksum mismatch. Runtime was not installed; run START.cmd again.'
+            }
+            Move-Item -LiteralPath $temporary -Destination $archive -Force
+        }
+        Write-Host 'Installing bundled Python and libraries. Please wait...' -ForegroundColor Cyan
+        Add-Type -AssemblyName System.IO.Compression.FileSystem
+        $zip = [IO.Compression.ZipFile]::OpenRead($archive)
+        $count = 0
+        try {
+            foreach ($entry in $zip.Entries) {
+                if (-not $entry.FullName.StartsWith($asset.prefix, [StringComparison]::Ordinal)) { throw 'Unexpected archive root.' }
+                $relative = $entry.FullName.Substring($asset.prefix.Length)
+                # Source and local configuration stay from Git. Never overwrite receiver accounts or history.
+                if (-not ($relative.StartsWith('runtime/') -or $relative.StartsWith('data/ai/models/') -or $relative.StartsWith('data/ai/addons/'))) { continue }
+                if ($entry.FullName.EndsWith('/')) { continue }
+                $target = [IO.Path]::GetFullPath((Join-Path $root $relative))
+                if (-not $target.StartsWith($root.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) { throw 'Unsafe path in archive.' }
+                [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null
+                [IO.Compression.ZipFileExtensions]::ExtractToFile($entry, $target, $true)
+                $count++
+                if ($count % 2000 -eq 0) { Write-Host "Installed $count files..." }
+            }
+        } finally { $zip.Dispose() }
+        @{version=$manifest.version; full_ai=$full; sha256=$asset.sha256} | ConvertTo-Json | Set-Content -LiteralPath $marker -Encoding UTF8
+    }
+    foreach ($name in @('live','ai')) {
+        $config = Join-Path $root "config/$name.env"
+        if (-not (Test-Path -LiteralPath $config)) {
+            Copy-Item -LiteralPath (Join-Path $root "config/$name.env.example") -Destination $config
+        }
+    }
+    $statePath = Join-Path $root 'data/processes.json'
+    if ($Action -in @('demo','real') -and (Test-Path -LiteralPath $statePath)) {
+        $state = Get-Content -LiteralPath $statePath -Raw | ConvertFrom-Json
+        if ($state.mode -ne $Action) { Stop-OwnedServices }
+    }
+    $arguments = @($launcher, $Action)
+    if ($NoBrowser) { $arguments += '--no-browser' }
+    if ($Port -gt 0) { $arguments += @('--port', "$Port") }
+    & $python @arguments
+    exit $LASTEXITCODE
+} catch {
+    Write-Host $_.Exception.Message -ForegroundColor Red
+    exit 1
+}

@@ -1,0 +1,26 @@
+Third-party components retain their original licenses and model terms.
+
+Python: PSF license; see runtime/python/LICENSE.txt and bundled runtime notices.
+Python distribution: Astral python-build-standalone (relocatable CPython).
+https://github.com/astral-sh/python-build-standalone
+
+Web vendor licenses are retained in source/dashboard/frontend/vendor.
+Installed Python package license texts are retained in runtime/python/Lib/site-packages.
+
+Ultralytics / YOLO pretrained model: applicable AGPL-3.0 and model terms.
+https://github.com/ultralytics/ultralytics
+
+InsightFace library and pretrained models have separate terms. Pretrained buffalo_l
+models are provided for non-commercial research; do not assume the code license
+grants commercial rights to weights. Liveness model terms also remain applicable.
+https://github.com/deepinsight/insightface
+https://github.com/deepinsight/insightface/tree/master/model_zoo
+
+Fire/smoke model: source, revision and checksum in data/ai/models/fire-model-manifest.json.
+Repository GPL-3.0 notice retained in data/ai/models/FIRE_MODEL_LICENSE.txt;
+embedded ONNX metadata specifies AGPL-3.0. See accompanying AGPL-3.0.txt.
+https://github.com/IOExcept10n/FireDetection/tree/25760f5de87b5bee4f1ecfb72022412c259a27e5
+
+FFmpeg full build: GPL configuration. See runtime/ffmpeg/LICENSE and runtime/ffmpeg/SOURCE.txt.
+Corresponding FFmpeg source and build information: https://www.gyan.dev/ffmpeg/builds/
+https://github.com/GyanD/codexffmpeg and https://ffmpeg.org/download.html
