@@ -1,6 +1,6 @@
-# TTL Smart Classroom
+# Smart Classroom — THPT Trần Văn Ơn
 
-Dashboard giám sát **2 phòng học thông minh**, giao diện tiếng Việt, theme TTL xanh lá/trắng. Bản đầu là demo local hoàn chỉnh, không cần ESP32, Raspberry Pi, broker hay camera thật.
+Dashboard giám sát **2 phòng học thông minh**, giao diện tiếng Việt, giao diện xanh dương/trắng theo logo Trường THPT Trần Văn Ơn. Bản đầu là demo local hoàn chỉnh, không cần ESP32, Raspberry Pi, broker hay camera thật.
 
 Truy cập từ máy ở xa qua Tailscale, gồm camera Pi: xem [hướng dẫn Tailscale](docs/TAILSCALE_ACCESS.md).
 

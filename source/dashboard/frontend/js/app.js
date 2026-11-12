@@ -49,7 +49,7 @@ async function navigate() {
   currentParts=location.hash.slice(1).split('/').filter(Boolean);
   if(!currentParts.length){const initial=location.pathname.split('/').pop().replace('.html','');currentParts=[titles[initial]?initial:'dashboard'];}
   const page=currentParts[0],main=document.querySelector('#main-content');
-  document.title=`${titles[page]||'Smart Classroom'} · TTL Smart Classroom`;
+  document.title=`${titles[page]||'Smart Classroom'} · THPT Trần Văn Ơn · Smart Classroom`;
   document.querySelector('#breadcrumb-current').textContent=titles[page]||'Trang không tồn tại';
   document.querySelectorAll('[data-nav]').forEach(el=>el.classList.toggle('active',el.dataset.nav===(page==='room'?'rooms':page)));
   document.querySelectorAll('[data-room-nav]').forEach(el=>el.classList.toggle('active',page==='room'&&el.dataset.roomNav===currentParts[1]));
@@ -111,7 +111,7 @@ window.addEventListener('connection-change',()=>{updateHeader();updateReadings()
 let signingIn=false;
 function showLogin(message='') {
   signingIn=true;
-  document.querySelector('#app').innerHTML=`<main class="login-screen"><form class="panel login-card" id="login-form"><img class="login-logo" src="/assets/ttl-logo.png" alt="Logo TTL" width="1577" height="724"><h1>Đăng nhập</h1><p>Đăng nhập để xem và quản lý hệ thống Smart Classroom.</p><label class="form-label" for="login-username">Tên đăng nhập</label><input class="form-control" id="login-username" autocomplete="username" required maxlength="32"><label class="form-label" for="login-password">Mật khẩu</label><input class="form-control" id="login-password" type="password" autocomplete="current-password" required><p class="login-error" id="login-error" role="alert">${esc(message)}</p><button class="btn btn-primary w-100" type="submit">Đăng nhập</button></form></main>`;
+  document.querySelector('#app').innerHTML=`<main class="login-screen"><form class="panel login-card" id="login-form"><img class="login-logo" src="/assets/tran-van-on-logo.png" alt="Logo Trường THPT Trần Văn Ơn" width="1280" height="1280"><h1>Đăng nhập</h1><p>Đăng nhập để xem và quản lý hệ thống Smart Classroom.</p><label class="form-label" for="login-username">Tên đăng nhập</label><input class="form-control" id="login-username" autocomplete="username" required maxlength="32"><label class="form-label" for="login-password">Mật khẩu</label><input class="form-control" id="login-password" type="password" autocomplete="current-password" required><p class="login-error" id="login-error" role="alert">${esc(message)}</p><button class="btn btn-primary w-100" type="submit">Đăng nhập</button></form></main>`;
   document.querySelector('#login-username').focus();
   document.querySelector('#login-form').onsubmit=async event=>{
     event.preventDefault();const button=event.target.querySelector('button');button.disabled=true;

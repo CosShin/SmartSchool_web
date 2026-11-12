@@ -7,9 +7,9 @@ export function renderLayout({rooms, system, user}) {
   const role = user?.role === 'controller' ? `${ROLE_LABELS.controller}: ${(user.rooms || []).join(', ')}` : ROLE_LABELS[user?.role] || '';
   return `
     <aside class="sidebar" id="sidebar">
-      <a href="#dashboard" class="brand" aria-label="TTL Smart Classroom — về tổng quan">
-        <img class="brand-logo" src="/assets/ttl-logo.png" alt="Logo TTL" width="1577" height="724">
-        <div><strong>Smart Classroom</strong><span>Quản lý không gian học tập</span></div>
+      <a href="#dashboard" class="brand" aria-label="THPT Trần Văn Ơn · Smart Classroom — về tổng quan">
+        <img class="brand-logo" src="/assets/tran-van-on-logo.png" alt="Logo Trường THPT Trần Văn Ơn" width="1280" height="1280">
+        <div><strong>Smart Classroom</strong><span>THPT Trần Văn Ơn</span></div>
       </a>
       <div class="sidebar-section-label">Điều hành lớp học</div>
       <nav class="sidebar-nav" aria-label="Menu chính">

@@ -1,36 +1,36 @@
 /* Content-led device cards; do not stretch small readings across a full-height empty tile. */
-.room-devices-grid.device-inventory { --device-accent:#0c8c61; --device-tint:#eef7f1; align-content:start; }
-.device-inventory .device-tile { position:relative; gap:12px; padding:17px 18px 12px; overflow:hidden; border-color:#dde8e1; box-shadow:0 2px 7px #17452b03; }
+.room-devices-grid.device-inventory { --device-accent:#2428bb; --device-tint:#eef0f7; align-content:start; }
+.device-inventory .device-tile { position:relative; gap:12px; padding:17px 18px 12px; overflow:hidden; border-color:#d9deec; box-shadow:0 2px 7px #17224503; }
 .device-inventory .device-tile::before { content:''; position:absolute; left:0; top:15px; bottom:15px; width:3px; border-radius:0 3px 3px 0; background:var(--device-accent); opacity:.5; }
 .device-inventory .device-kind-temperature { --device-accent:#bb793c; --device-tint:#fbf3eb; }
 .device-inventory .device-kind-light { --device-accent:#cb9829; --device-tint:#fff7e5; }
 .device-inventory .device-kind-noise { --device-accent:#8272b1; --device-tint:#f4f0fc; }
-.device-inventory .device-kind-smoke { --device-accent:#5e8b7f; --device-tint:#eff7f3; }
+.device-inventory .device-kind-smoke { --device-accent:#5e698b; --device-tint:#eff1f7; }
 .device-inventory .device-kind-camera { --device-accent:#568796; --device-tint:#edf5f8; }
 .device-inventory .device-kind-speaker { --device-accent:#648397; --device-tint:#edf4f7; }
 .device-inventory .device-tile-head { grid-template-columns:36px minmax(0,1fr) auto; align-items:center; gap:10px; }
 .device-inventory .device-tile-head .device-icon { width:36px; height:38px; color:var(--device-accent); background:var(--device-tint); border-radius:10px; }
 .device-inventory .device-tile-head .device-icon svg { width:19px; height:19px; }
-.device-inventory .device-tile-head h3 { font-size:13px; line-height:1.4; color:#284a3b; }
-.device-inventory .device-tile-head p { font-size:10px; margin-top:3px; color:#819187; }
+.device-inventory .device-tile-head h3 { font-size:13px; line-height:1.4; color:#26304c; }
+.device-inventory .device-tile-head p { font-size:10px; margin-top:3px; color:#76809c; }
 .device-inventory .device-tile-head .status-badge { font-size:9px; padding:3px 6px; }
 .device-inventory .device-tile-content { position:relative; display:flex; align-items:center; gap:14px; min-height:66px; margin:0; }
 .device-sensor-values { display:grid; width:100%; gap:16px; }
 .device-sensor-values.is-dual { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .device-sensor-values .room-metric { display:block; min-width:0; padding:0; border:0; }
 .device-sensor-values .room-metric > svg { display:none; }
-.device-sensor-values .metric-label { font-size:10px; margin-bottom:3px; color:#7c8e81; }
+.device-sensor-values .metric-label { font-size:10px; margin-bottom:3px; color:#717b99; }
 .device-sensor-values:not(.is-dual) .metric-label { display:none; }
-.device-sensor-values .room-metric strong { display:block; font-size:32px; font-weight:600; letter-spacing:-1.1px; line-height:1.2; color:#284f3d; }
-.device-sensor-values .room-metric strong small { font-size:11px; font-weight:400; letter-spacing:0; color:#7c8d82; }
-.device-sensor-values .metric-scale { display:block; height:5px; margin-top:9px; border-radius:5px; background:#eaf0ec; }
+.device-sensor-values .room-metric strong { display:block; font-size:32px; font-weight:600; letter-spacing:-1.1px; line-height:1.2; color:#28324f; }
+.device-sensor-values .room-metric strong small { font-size:11px; font-weight:400; letter-spacing:0; color:#717b98; }
+.device-sensor-values .metric-scale { display:block; height:5px; margin-top:9px; border-radius:5px; background:#e7eaf3; }
 .device-sensor-values .metric-scale > i { border-radius:5px; background:var(--device-accent); }
-.device-sensor-values .metric-note { min-height:13px; margin-top:5px; font-size:10px; line-height:1.4; color:#89988d; }
+.device-sensor-values .metric-note { min-height:13px; margin-top:5px; font-size:10px; line-height:1.4; color:#7f88a2; }
 .device-sensor-values .room-metric.is-warning strong,.device-inventory .is-warning .metric-note { color:#b37b1d; }
 .device-state-value { min-width:0; flex:1; }
-.device-state-value > span { display:block; font-size:10px; color:#7c8f82; }
-.device-state-value strong { display:block; margin-top:2px; color:#425b4c; font-size:27px; font-weight:600; letter-spacing:-.7px; line-height:1.3; }
-.device-state-value > small { display:block; margin-top:4px; color:#8b9a90; font-size:10px; }
+.device-state-value > span { display:block; font-size:10px; color:#727c99; }
+.device-state-value strong { display:block; margin-top:2px; color:#354268; font-size:27px; font-weight:600; letter-spacing:-.7px; line-height:1.3; }
+.device-state-value > small { display:block; margin-top:4px; color:#818aa4; font-size:10px; }
 .device-art { position:relative; display:grid; place-items:center; width:66px; height:66px; flex-shrink:0; border-radius:20px; color:var(--device-accent); background:var(--device-tint); opacity:.85; }
 .device-art::after { content:''; position:absolute; inset:7px; border:1px solid currentColor; border-radius:15px; opacity:.12; }
 .device-art svg { width:34px; height:34px; stroke-width:1.2; }
@@ -40,23 +40,23 @@
 .device-inventory .type-controller .device-tile-content { justify-content:space-between; }
 .device-controller-values { flex:1; min-width:0; }
 .device-controller-values > div { display:flex; align-items:baseline; justify-content:space-between; gap:12px; padding:4px 0; font-size:11px; }
-.device-controller-values span { color:#819389; }
-.device-controller-values strong { color:#385b47; font-size:12px; font-weight:500; white-space:nowrap; }
-.device-controller-values small { font-size:10px; font-weight:400; color:#829388; }
+.device-controller-values span { color:#77819d; }
+.device-controller-values strong { color:#313d62; font-size:12px; font-weight:500; white-space:nowrap; }
+.device-controller-values small { font-size:10px; font-weight:400; color:#78819d; }
 .device-tile-action:empty { display:none; }
 .device-tile-action .btn { width:100%; min-height:32px; padding:6px 10px; font-size:11px; }
 .device-tile-action .btn svg { width:14px; height:14px; }
-.device-tile-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:8px; border-top:1px solid #edf1ee; min-height:24px; font-size:9px; color:#8a9a90; }
+.device-tile-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:8px; border-top:1px solid #eaecf4; min-height:24px; font-size:9px; color:#8189a3; }
 .device-tile-foot > span { display:flex; align-items:center; gap:4px; min-width:0; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; }
 .device-tile-foot svg { width:11px; height:11px; flex-shrink:0; }
-.device-tile-foot strong { font-size:9px; font-weight:500; color:#6a8c77; white-space:nowrap; }
+.device-tile-foot strong { font-size:9px; font-weight:500; color:#67718f; white-space:nowrap; }
 .device-inventory .device-tile.is-warning { border-color:#ead8ae; }
 .device-inventory .device-tile.is-warning::before { background:#d1a149; opacity:.8; }
 .device-inventory .device-tile.is-warning [data-card-health] { color:#b28026; }
-.device-inventory .device-tile.is-offline { --device-accent:#8b9b92; --device-tint:#f0f3f1; }
+.device-inventory .device-tile.is-offline { --device-accent:#828aa4; --device-tint:#edeff6; }
 .device-inventory .device-tile.is-offline::before { opacity:.2; }
-.device-inventory .device-tile.is-offline .device-state-value strong { color:#89988f; font-size:23px; }
-.device-inventory .device-tile.is-offline [data-card-health] { color:#95a198; }
+.device-inventory .device-tile.is-offline .device-state-value strong { color:#7f88a2; font-size:23px; }
+.device-inventory .device-tile.is-offline [data-card-health] { color:#8b93ab; }
 @media (min-width:1180px) and (min-height:720px) {
   .room-devices-grid.device-inventory { height:min(100%,720px); grid-template-rows:repeat(3,minmax(0,1fr)); }
   .device-inventory .device-tile { overflow-y:auto; scrollbar-width:thin; }

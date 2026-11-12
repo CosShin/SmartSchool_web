@@ -1,6 +1,10 @@
-# Smart Classroom
+# Smart Classroom — THPT Trần Văn Ơn
 
-Dashboard tiếng Việt giám sát lớp học, cảm biến ESP32, camera Pi và AI nhận diện/liveness, phát hiện lửa–khói và tụ tập.
+<img src="source/dashboard/frontend/assets/tran-van-on-logo.png" alt="Logo Trường THPT Trần Văn Ơn" width="96">
+
+Dashboard tiếng Việt giám sát lớp học, cảm biến ESP32, camera Pi và AI nhận diện/liveness, phát hiện lửa–khói và tụ tập. Giao diện xanh dương, trắng và xanh ngọc theo nhận diện của trường.
+
+![Giao diện tổng quan với logo và màu của trường](docs/images/dashboard.jpg)
 
 ## Clone và chạy ngay trên Windows
 

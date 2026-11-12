@@ -230,7 +230,7 @@ function createScene(T,OrbitControls,ctx,initialRoom,selected,onSelect,onError) 
   }
 
   const ringGeometry=new T.TorusGeometry(0.28,0.025,8,48);geometries.set('selection-ring',ringGeometry);
-  const ringMaterial=new T.MeshBasicMaterial({color:'#0b9669'});materials.add(ringMaterial);
+  const ringMaterial=new T.MeshBasicMaterial({color:'#2428bb'});materials.add(ringMaterial);
   const ring=new T.Mesh(ringGeometry,ringMaterial);ring.rotation.x=-Math.PI/2;scene.add(ring);
 
   // Fit the actual cutaway geometry, rather than the missing front wall/roof corners.

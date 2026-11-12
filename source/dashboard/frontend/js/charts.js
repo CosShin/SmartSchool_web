@@ -4,7 +4,7 @@ const charts = new Set();
 export function trendChart(canvas, rows, keys = ['temperature'], options = {}) {
   if (!canvas || !window.Chart) return null;
   Chart.defaults.font.family = "'Be Vietnam Pro', 'Segoe UI', sans-serif";
-  Chart.defaults.color = '#64766d';
+  Chart.defaults.color = '#68748b';
   const chart = new Chart(canvas, {
     type: 'line',
     data: {
@@ -14,9 +14,9 @@ export function trendChart(canvas, rows, keys = ['temperature'], options = {}) {
         fill:keys.length===1,tension:.35,borderWidth:2,pointRadius:0,pointHoverRadius:4}))
     },
     options: {responsive:true,maintainAspectRatio:false,animation:{duration:400},interaction:{intersect:false,mode:'index'},
-      plugins:{legend:{display:keys.length>1,position:'bottom',labels:{boxWidth:8,usePointStyle:true}},tooltip:{backgroundColor:'#173e32',padding:12,displayColors:false}},
+      plugins:{legend:{display:keys.length>1,position:'bottom',labels:{boxWidth:8,usePointStyle:true}},tooltip:{backgroundColor:'#1b295d',padding:12,displayColors:false}},
       scales:{x:{grid:{display:false},border:{display:false},ticks:{maxTicksLimit:options.compact?4:7,maxRotation:0,font:{size:11}}},
-        y:{grid:{color:'#eef2f1',drawTicks:false},border:{display:false},ticks:{padding:10,maxTicksLimit:5,font:{size:11}},title:{display:true,text:keys.length===1?SENSORS[keys[0]].unit:'',align:'end',font:{size:10}}}}}
+        y:{grid:{color:'#edf1f8',drawTicks:false},border:{display:false},ticks:{padding:10,maxTicksLimit:5,font:{size:11}},title:{display:true,text:keys.length===1?SENSORS[keys[0]].unit:'',align:'end',font:{size:10}}}}}
   });
   chart.$liveRoom=options.liveRoom;
   chart.$keys=keys;
