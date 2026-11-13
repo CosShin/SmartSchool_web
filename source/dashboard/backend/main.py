@@ -93,7 +93,7 @@ app.include_router(face_enrollment_router)
 app.include_router(safety_router)
 
 
-PUBLIC_API = {"/api/auth/login", "/api/auth/logout"}
+PUBLIC_API = {"/api/auth/login", "/api/auth/logout", "/api/client-info"}
 
 
 @app.middleware("http")
@@ -142,6 +142,13 @@ def logout(response: Response):
 @app.get("/api/auth/me")
 def me(request: Request):
     return dict(request.state.user, auth_enabled=config.AUTH_ENABLED)
+
+
+@app.get("/api/client-info")
+def client_info():
+    """Connection metadata only; sensor readings, camera and controls still require login."""
+    return {"application": "smart-classroom", "version": 1,
+            "mode": "demo" if config.MOCK_MODE else "live", "auth_required": config.AUTH_ENABLED}
 
 
 @app.get("/api/rooms")

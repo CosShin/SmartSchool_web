@@ -2,13 +2,13 @@
 
 <img src="source/dashboard/frontend/assets/tran-van-on-logo.png" alt="Logo Trường THPT Trần Văn Ơn" width="96">
 
-Dashboard tiếng Việt giám sát lớp học, cảm biến ESP32, camera Pi và AI nhận diện/liveness, phát hiện lửa–khói và tụ tập. Giao diện xanh dương, trắng và xanh ngọc theo nhận diện của trường.
+Dashboard giám sát lớp học, cảm biến ESP32, camera Pi và AI nhận diện/liveness, phát hiện lửa–khói và tụ tập. Giao diện xanh dương, trắng và xanh ngọc theo nhận diện của trường.
 
-![Giao diện tổng quan với logo và màu của trường](docs/images/dashboard.jpg)
+![Ảnh minh họa giao diện tổng quan](docs/images/dashboard.jpg)
 
-## Clone và chạy ngay trên Windows
+## Khách hàng: clone và chạy, không điền cấu hình
 
-Yêu cầu **Windows 10/11 64-bit**, có Internet ở lần chạy đầu. Không cần cài Python, Node.js, Docker hoặc CUDA.
+Trên Windows có Internet:
 
 ```powershell
 git clone https://github.com/CosShin/SmartSchool_web.git
@@ -16,58 +16,84 @@ cd SmartSchool_web
 .\START.cmd
 ```
 
-Hoặc tải **Code → Download ZIP**, giải nén toàn bộ rồi bấm đúp **START.cmd**.
+Hoặc tải **Code → Download ZIP**, giải nén rồi bấm đúp **START.cmd**.
 
-Lần đầu, chương trình tự tải bộ Python và thư viện web khoảng **25 MB** từ Releases, kiểm tra SHA-256 rồi mở trình duyệt. Các lần sau chạy bằng bộ đã tải. Nếu cổng 8000 đang bận, chương trình chọn một cổng trống trong 8000–8019.
+**START.cmd mở thẳng dashboard thật trên máy chủ trung tâm.** Khách chỉ đăng nhập tài khoản web đã được cấp; không nhập IP, MQTT, RTSP hay sửa file `.env`. Không cần cài Python, Node.js, Docker, AI hoặc Tailscale trên máy khách. Máy khách cũng không phải tải gói runtime 25/717 MB.
 
-**START.cmd chạy DEMO**: dữ liệu cảm biến, camera và AI là mô phỏng; không cần Pi/ESP32 và không gửi lệnh tới thiết bị thật. Bấm **STOP.cmd** để dừng dịch vụ của bản sao này.
+Địa chỉ máy chủ đã được điền sẵn trong `client-config.json`. Cảm biến, camera, WebSocket và phân tích AI được cung cấp từ cùng máy chủ đó. Thông tin kết nối thiết bị và mật khẩu chỉ nằm ở máy chủ.
 
-## AI và thiết bị thật
+**START_REAL.cmd** cũng mở cùng dashboard thật để khách đã dùng hướng dẫn cũ không gặp màn hình yêu cầu cấu hình nữa.
 
-1. Chạy START.cmd một lần để tạo hai file cấu hình riêng trong `config`.
-2. Điền địa chỉ Pi, username/password MQTT trong `config/live.env`.
-3. Điền RTSP_URL camera Pi trong `config/ai.env`. Máy nhận cần truy cập được Pi qua LAN hoặc Tailscale. Để thử bằng webcam máy nhận, đổi CAMERA_MODE=webcam và WEBCAM_ID=0.
-4. Bấm **START_REAL.cmd**. Lần đầu chương trình tự tải bộ AI CPU đầy đủ, model và FFmpeg, khoảng **717 MB**. Sau khi tải xong, đặt mật khẩu cho tài khoản admin mới khi được hỏi.
+## Cập nhật trên máy khách
 
-Chế độ thật chạy cả dashboard và AI. Không cần GPU NVIDIA; FPS phụ thuộc CPU và độ phân giải camera. Cảm biến chỉ cập nhật khi Pi và ESP32 online. Cấu hình Pi/Tailscale, tài khoản, khuôn mặt và lịch sử của người phát triển không được gửi kèm.
+Mở PowerShell trong thư mục đã clone:
 
-Đăng ký khuôn mặt mới qua nút **Thêm khuôn mặt**; kiểm tra liveness vẫn bắt buộc. Webcam có thể dùng để thử AI; xem video Pi trên dashboard cần nguồn RTSP/WebRTC đã cấu hình.
-
-| File | Tác dụng |
-| --- | --- |
-| START.cmd | Mở demo |
-| START_REAL.cmd | Mở web và AI với thiết bị/camera thật |
-| STOP.cmd | Dừng dịch vụ do bản sao này khởi chạy |
-| CREATE_ACCOUNT.cmd | Tạo/đặt lại tài khoản admin cục bộ |
-| CHECK.cmd | Tải nếu cần và kiểm tra bộ thư viện AI CPU |
-| REPAIR_AI.cmd | Cài lại thư viện theo phiên bản đã chốt; cần Internet |
-
-Nếu đổi giữa demo và thật, launcher tự dừng dịch vụ cũ của cùng bản sao. Không dừng ứng dụng hay dashboard ở thư mục khác.
-
-## Bản portable dùng offline
-
-Tải **[SmartClassroom-Windows-20261110.zip](https://github.com/CosShin/SmartSchool_web/releases/download/v1.0.0/SmartClassroom-Windows-20261110.zip)** tại [Releases](https://github.com/CosShin/SmartSchool_web/releases/latest). Gói này đã có Python, web, AI CPU, model và FFmpeg; giải nén rồi mở START.cmd. Có file SHA-256 kèm theo để kiểm tra khi chuyển máy.
-
-## Mã nguồn và dữ liệu
-
-```text
-source/dashboard/     FastAPI, frontend, kiểm thử web
-source/ai/            YOLO, ByteTrack, InsightFace, liveness, cảnh báo camera
-launcher.py           Khởi chạy/dừng dịch vụ, đường dẫn theo thư mục hiện tại
-bootstrap.ps1         Tải và xác minh runtime từ Releases
-runtime-manifest.json Phiên bản, URL, SHA-256 của runtime
-config/*.env.example  Mẫu cấu hình công khai
-config/*.env          Cấu hình của máy nhận, Git bỏ qua
-runtime/              Python/thư viện đã tải, Git bỏ qua
-data/                 Database, tài khoản, model và log cục bộ, Git bỏ qua
+```powershell
+git pull --ff-only origin main
+.\START.cmd
 ```
 
-Web và API AI mặc định chỉ nghe trên 127.0.0.1. Chương trình không tự mở truy cập công khai. Muốn cho người ở xa xem, cần cấu hình riêng Tailscale/Funnel trên máy nhận và giữ yêu cầu đăng nhập.
+Nếu trước đó đang chạy bản demo cục bộ của cùng bản sao, launcher sẽ dừng bản demo khi đã kết nối được máy chủ thật. Một máy chủ thật đang chạy trên cùng máy không bị dừng bởi thao tác mở dashboard.
 
-Khi cập nhật code: STOP.cmd → git pull → START.cmd hoặc START_REAL.cmd. Không đưa config/*.env, data, runtime, cơ sở dữ liệu hay ảnh khuôn mặt vào commit.
+## Khi máy chủ hoặc thiết bị offline
 
-## Kiểm tra đã thực hiện
+Máy chủ web/AI cần hoạt động để khách truy cập. Pi và ESP32 cần có nguồn và kết nối để gửi dữ liệu thật.
 
-Bản CPU được thử từ một bản sao ở thư mục khác trên Windows: web demo, dữ liệu cập nhật, WebSocket, YOLO, InsightFace/liveness và fire–smoke. Kho khuôn mặt khởi tạo trống. Không mở camera hay gửi lệnh tới phần cứng trong các kiểm tra gói.
+- Máy chủ không truy cập được: launcher báo rõ mất kết nối, **không tự chuyển sang demo**.
+- Máy chủ đang để demo: launcher từ chối mở như một hệ thống thật.
+- Pi/ESP32/camera offline: dashboard hiển thị trạng thái mất kết nối hoặc chưa có dữ liệu; không thay bằng số liệu mẫu.
 
-Các model và thư viện giữ giấy phép/điều khoản riêng; xem [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), thư mục licenses và các notice đi kèm runtime. Model InsightFace pretrained có điều khoản riêng cho nghiên cứu phi thương mại.
+Người quản lý cập nhật `client-config.json` trong repo nếu đổi địa chỉ máy chủ. Khách chỉ cần `git pull` rồi chạy lại, không tự điền thông số.
+
+## Các nút chạy
+
+| File | Người dùng | Tác dụng |
+| --- | --- | --- |
+| START.cmd | Khách hàng | Mở dashboard thật đã cấu hình sẵn |
+| START_REAL.cmd | Khách hàng | Giống START.cmd; tương thích hướng dẫn cũ |
+| START_DEMO.cmd | Người muốn xem thử offline | Chạy riêng dữ liệu mô phỏng trên máy này |
+| START_SERVER.cmd | Người triển khai máy chủ | Chạy web và AI cục bộ với thiết bị thật |
+| STOP.cmd | Người chạy demo/máy chủ cục bộ | Dừng dịch vụ do bản sao này khởi chạy |
+| CREATE_ACCOUNT.cmd | Người quản lý máy chủ riêng | Tạo/đặt lại tài khoản admin cục bộ |
+| CHECK.cmd | Người quản lý máy chủ riêng | Kiểm tra thư viện AI CPU |
+| REPAIR_AI.cmd | Người quản lý máy chủ riêng | Cài lại thư viện đã chốt; cần Internet |
+
+Khách đóng tab trình duyệt để ngừng xem. STOP.cmd không tắt máy chủ trung tâm từ xa.
+
+## Triển khai máy chủ riêng — chỉ dành cho người quản lý
+
+Máy chủ hiện có đã được cấu hình riêng. Phần dưới chỉ cần khi triển khai thêm một máy chủ mới, **khách xem dashboard không thực hiện các bước này**.
+
+1. Sao chép `config/live.env.example` thành `config/live.env`; điền Pi và tài khoản MQTT.
+2. Sao chép `config/ai.env.example` thành `config/ai.env`; điền RTSP camera Pi. Máy chủ phải truy cập được Pi qua LAN/Tailscale.
+3. Bấm START_SERVER.cmd. Lần đầu tải bộ Python, AI CPU, model và FFmpeg khoảng 717 MB; tự đặt mật khẩu admin khi được hỏi.
+4. Cấu hình HTTPS/Tailscale Funnel cho máy chủ, giữ đăng nhập web. Endpoint `/api/client-info` phải báo `application=smart-classroom`, `mode=live`, `auth_required=true`.
+5. Cập nhật `client-config.json` với URL HTTPS công khai mới. Khách pull code là nhận được địa chỉ mới.
+
+START_DEMO.cmd tự tải runtime web khoảng 25 MB ở lần đầu; dữ liệu camera/cảm biến/AI của chế độ này là mô phỏng. Demo không kết nối hoặc điều khiển board thật. Chỉ chạy demo khi chủ động chọn nút này.
+
+## Mã nguồn và dữ liệu riêng
+
+```text
+client-config.json    URL máy chủ công khai, không chứa thông tin đăng nhập
+bootstrap.ps1         Máy khách tự kết nối; trình cài demo/server khi được chọn
+source/dashboard/    Backend FastAPI, frontend và kiểm thử web
+source/ai/           YOLO, ByteTrack, InsightFace/liveness và cảnh báo camera
+launcher.py          Quản lý các dịch vụ demo/server cục bộ
+runtime-manifest.json URL và SHA-256 của runtime dành cho demo/server
+config/*.env.example Mẫu cấu hình cho người triển khai máy chủ riêng
+config/*.env         Cấu hình riêng, Git bỏ qua
+runtime/, data/      Thư viện, database, khuôn mặt và log cục bộ, Git bỏ qua
+```
+
+Không đưa mật khẩu MQTT/camera, tài khoản web, token hoặc dữ liệu khuôn mặt lên GitHub. Khách không nhận các thông tin này khi clone; đăng nhập và phân quyền được xử lý trên máy chủ trung tâm.
+
+## Các bản portable cũ
+
+[Release v1.0.0](https://github.com/CosShin/SmartSchool_web/releases/tag/v1.0.0) giữ bộ portable trước khi có chế độ khách trung tâm. START.cmd trong ZIP portable cũ chạy demo cục bộ. Muốn luồng khách không cấu hình, hãy dùng bản source hiện tại trên nhánh main hoặc Download ZIP từ Code.
+
+## Kiểm tra
+
+Kiểm thử chế độ khách xác nhận: kết nối khi không có Python/runtime/.env; từ chối máy chủ demo, sai ứng dụng, không đăng nhập hoặc offline; không mở demo thay thế; không dừng máy chủ thật trên cùng PC. Endpoint nhận diện máy chủ chỉ công khai metadata, dữ liệu/camera/điều khiển vẫn yêu cầu đăng nhập.
+
+Model và thư viện giữ giấy phép/điều khoản riêng; xem [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt), licenses và các notice đi kèm runtime. Model InsightFace pretrained có điều khoản riêng cho nghiên cứu phi thương mại.

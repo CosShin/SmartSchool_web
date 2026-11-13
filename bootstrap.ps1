@@ -1,6 +1,6 @@
 param(
-    [ValidateSet('demo','real','stop','account','check','repair')]
-    [string]$Action = 'demo',
+    [ValidateSet('client','demo','real','stop','account','check','repair')]
+    [string]$Action = 'client',
     [switch]$NoBrowser,
     [ValidateRange(0,65535)]
     [int]$Port = 0
@@ -13,6 +13,7 @@ $launcher = Join-Path $root 'launcher.py'
 $env:PYTHONNOUSERSITE = '1'
 $env:PYTHONUTF8 = '1'
 $env:PYTHONIOENCODING = 'utf-8'
+[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
 function Stop-OwnedServices {
     if ((Test-Path -LiteralPath $python) -and (Test-Path -LiteralPath (Join-Path $root 'data/processes.json'))) {
@@ -22,6 +23,40 @@ function Stop-OwnedServices {
 }
 
 try {
+    if ($Action -eq 'client') {
+        $connection = Get-Content -LiteralPath (Join-Path $root 'client-config.json') -Raw | ConvertFrom-Json
+        $server = [Uri]$connection.server_url
+        if (-not $server.IsAbsoluteUri -or $server.UserInfo -or $server.Query -or $server.Fragment -or
+            ($server.Scheme -ne 'https' -and -not ($server.Scheme -eq 'http' -and $server.IsLoopback))) {
+            throw 'Dia chi may chu khong hop le. May chu Internet phai dung HTTPS, khong kem mat khau trong URL.'
+        }
+        $base = $server.AbsoluteUri.TrimEnd('/')
+        try {
+            $info = Invoke-RestMethod -Uri "$base/api/client-info" -Method Get -TimeoutSec 10
+        } catch {
+            throw "May chu trung tam hien chua truy cap duoc: $base. Can bat may chu va ket noi Internet; chuong trinh se khong chuyen sang du lieu demo."
+        }
+        if ($info.application -ne 'smart-classroom' -or $info.version -ne 1) {
+            throw 'Dia chi nay khong phai may chu Smart Classroom duoc ho tro.'
+        }
+        if ($info.mode -ne 'live') {
+            throw 'May chu dang chay DEMO. Nguoi quan ly can bat che do thiet bi that; khong hien so lieu mo phong cho khach.'
+        }
+        if ($info.auth_required -ne $true) {
+            throw 'May chu chua bat dang nhap. Nguoi quan ly can bat AUTH_ENABLED truoc khi cho khach truy cap.'
+        }
+        # Retire a previous local demo. Opening the dashboard on a server PC must not stop that server.
+        $oldState = Join-Path $root 'data/processes.json'
+        if (Test-Path -LiteralPath $oldState) {
+            $old = Get-Content -LiteralPath $oldState -Raw | ConvertFrom-Json
+            if ($old.mode -eq 'demo') { Stop-OwnedServices }
+        }
+        $dashboard = "$base/#dashboard"
+        Write-Host "Dashboard that: $dashboard" -ForegroundColor Green
+        Write-Host 'Khong can dien IP/MQTT/camera. Dang nhap tai khoan web da duoc cap.'
+        if (-not $NoBrowser) { Start-Process -FilePath $dashboard | Out-Null }
+        exit 0
+    }
     if ($Action -eq 'stop') {
         Stop-OwnedServices
         exit 0
@@ -46,7 +81,6 @@ try {
         }
         if (-not $valid) {
             Write-Host "Downloading $($asset.filename) ($($asset.size_mb) MB). First run only." -ForegroundColor Cyan
-            [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
             $temporary = "$archive.part"
             Invoke-WebRequest -UseBasicParsing -Uri $asset.url -OutFile $temporary -TimeoutSec 1800
             if ((Get-FileHash -LiteralPath $temporary -Algorithm SHA256).Hash -ne $asset.sha256) {
