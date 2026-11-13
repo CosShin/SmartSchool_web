@@ -52,6 +52,7 @@ Người quản lý cập nhật `client-config.json` trong repo nếu đổi đ
 | START.cmd | Khách hàng | Mở dashboard thật đã cấu hình sẵn |
 | START_REAL.cmd | Khách hàng | Giống START.cmd; tương thích hướng dẫn cũ |
 | START_DEMO.cmd | Người muốn xem thử offline | Chạy riêng dữ liệu mô phỏng trên máy này |
+| SETUP_SERVER.cmd | Máy khách chuyển thành server | Nhập gói cấu hình riêng rồi cài/chạy web + AI trên máy đó |
 | START_SERVER.cmd | Người triển khai máy chủ | Chạy web và AI cục bộ với thiết bị thật |
 | STOP.cmd | Người chạy demo/máy chủ cục bộ | Dừng dịch vụ do bản sao này khởi chạy |
 | CREATE_ACCOUNT.cmd | Người quản lý máy chủ riêng | Tạo/đặt lại tài khoản admin cục bộ |
@@ -61,6 +62,8 @@ Người quản lý cập nhật `client-config.json` trong repo nếu đổi đ
 Khách đóng tab trình duyệt để ngừng xem. STOP.cmd không tắt máy chủ trung tâm từ xa.
 
 ## Triển khai máy chủ riêng — chỉ dành cho người quản lý
+
+**Muốn máy khách làm server cho bộ Pi + ESP32 hiện tại?** Nhận gói `server-setup.zip` riêng từ người quản lý, đặt cùng thư mục START.cmd rồi chạy `SETUP_SERVER.cmd`. Máy đó cần được cấp quyền truy cập Pi qua Tailscale. Các lần sau chạy `START_SERVER.cmd`; dashboard mở ở localhost trên máy mới, không phụ thuộc server cũ. Xem [hướng dẫn chuyển máy chủ](docs/TRANSFER_SERVER.md).
 
 Máy chủ hiện có đã được cấu hình riêng. Phần dưới chỉ cần khi triển khai thêm một máy chủ mới, **khách xem dashboard không thực hiện các bước này**.
 
