@@ -117,6 +117,12 @@ svg.lucide { width: 19px; height: 19px; flex-shrink: 0; vertical-align: middle; 
 .profile-popover span, .profile-popover small { color: #5f6883; font-size: 12px; }
 .connection-banner { position: sticky; top: 68px; z-index: 25; display: flex; align-items: center; gap: 10px; padding: 12px 28px; color: #895e14; background: #fff2d8; font-size: 12px; }
 .connection-banner svg { width: 17px; height: 17px; }
+/* Fixed, so it shows on every page without joining the per-page grid rows. */
+.smoke-alarm-banner { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 1080; display: grid; gap: 8px; width: min(560px, calc(100vw - 24px)); }
+.smoke-alarm-banner > div { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 10px; color: #fff; background: #c0392b; box-shadow: 0 8px 24px rgba(0,0,0,.25); font-size: 14px; }
+.smoke-alarm-banner > div > span { flex: 1; }
+.smoke-alarm-banner svg { width: 18px; height: 18px; flex: none; }
+.smoke-alarm-banner .btn { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 #main-content { max-width: 1660px; min-height: calc(100vh - 68px); margin: 0 auto; padding: 27px 28px 0; outline: none; }
 
 /* Reusable surfaces and type hierarchy */

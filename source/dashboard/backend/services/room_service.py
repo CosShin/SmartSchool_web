@@ -23,7 +23,8 @@ def initialize():
                 recognized=12, fps=15, relay1=True, relay2=i == 0, speaker=False,
                 online=MOCK_MODE, camera_online=MOCK_MODE, paired=MOCK_MODE or None, updated_at=None,
                 mode="manual" if MOCK_MODE else None, last_control_source="dashboard" if MOCK_MODE else None,
-                automation={}, device={}, sensors={}, mq2_warming_up=False, last_seen=None, state_at=None)
+                automation={}, device={}, sensors={}, mq2_warming_up=False, last_seen=None, state_at=None,
+                smoke_alarm=False, alarm_muted=False)
             if not MOCK_MODE:
                 # Relays are unknown until the board reports them; never show a guessed OFF as real.
                 states[room["id"]].update(temperature=None,humidity=None,light=None,noise=None,smoke=None,

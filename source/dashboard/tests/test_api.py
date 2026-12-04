@@ -318,6 +318,45 @@ def test_physical_button_change_is_pushed_and_logged(client, board):
     assert room["relay2"] is True and room["last_control_source"] == "esp32"
 
 
+def test_smoke_siren_repeats_until_muted_then_rearms(client, board, monkeypatch):
+    """Firmware 0.3.0-app only plays a 0.9 s "warning": the PC replays it while smoke is high, until muted."""
+    import time
+    from backend.services import room_service, smoke_alarm
+    monkeypatch.setattr(smoke_alarm, "get_settings", lambda: {"thresholds": {"smoke": {"value": 1500, "enabled": True}}})
+    room = room_service.states["room1"]
+    room_service.states["room2"]["smoke"] = 500
+
+    def sirens(target="room1"):
+        return [c for t, c, *_ in board.sent if t == "school/%s/control" % target and c.get("speaker") == "warning"]
+
+    def wait(check, timeout=5):
+        end = time.monotonic() + timeout
+        while not check():
+            assert time.monotonic() < end
+            time.sleep(0.05)
+
+    room["smoke"] = 600
+    assert client.post("/api/rooms/room1/alarm/mute").status_code == 409  # nothing to mute
+    room["smoke"] = 2000
+    wait(lambda: len(sirens()) >= 3)  # replayed back to back
+    assert not sirens("room2")
+    assert client.post("/api/rooms/room1/alarm/mute").json()["room"]["alarm_muted"] is True
+    time.sleep(0.3)
+    count = len(sirens())
+    time.sleep(1.5)
+    assert len(sirens()) == count  # silent after mute
+    room["smoke"] = 1400  # between 90 % and 100 % of the threshold: same alarm, the mute holds
+    time.sleep(0.5)
+    assert room["smoke_alarm"] and room["alarm_muted"] and len(sirens()) == count
+    room["smoke"] = 600
+    wait(lambda: not room["smoke_alarm"])
+    assert room["alarm_muted"] is False
+    room["smoke"] = 2000  # smoke again later: the siren sounds again
+    wait(lambda: len(sirens()) > count)
+    room["smoke"] = 600
+    wait(lambda: not room["smoke_alarm"])
+
+
 def test_rooms_are_independent(client, board):
     import asyncio
     from backend.mqtt_client import bridge

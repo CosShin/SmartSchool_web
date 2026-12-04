@@ -39,6 +39,7 @@ export function renderLayout({rooms, system, user}) {
         <div class="profile-popover" id="profile-popover" hidden><strong>${esc(name)}</strong><span>${esc(role)}</span><small>${system.mock_mode?'Phiên mô phỏng':'Phiên trong mạng nội bộ'}</small>${user?.auth_enabled?`<button type="button" class="btn btn-outline-primary btn-sm mt-2" data-logout>${icon('log-out')} Đăng xuất</button>`:''}</div>
       </header>
       <div class="connection-banner" id="connection-banner" hidden>${icon('wifi-off')}Đang kết nối lại máy chủ. Dữ liệu bên dưới là bản cập nhật gần nhất.</div>
+      <div class="smoke-alarm-banner" id="smoke-alarm-banner" role="alert" hidden></div>
       <main id="main-content" tabindex="-1"></main>
     </div>`;
 }

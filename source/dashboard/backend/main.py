@@ -15,7 +15,7 @@ from .routes_faces import router as face_enrollment_router
 from .routes_safety import router as safety_router
 from .models import ControlCommand, LoginRequest, ModeCommand, SpeakerCommand, Settings
 from .mqtt_client import bridge
-from .services import room_service, alert_service, camera_service, camera_relay, ai_service
+from .services import room_service, alert_service, camera_service, camera_relay, ai_service, smoke_alarm
 from .websocket_manager import manager
 
 
@@ -61,6 +61,7 @@ async def realtime_loop():
                     last_cleanup = now
                     room_service.cleanup()
                 bridge.dirty = True
+            smoke_alarm.tick()
             # A relay/mode change from the board (button, AUTO) is pushed at once, not at the next tick.
             if bridge.dirty:
                 bridge.dirty = False
@@ -310,6 +311,16 @@ async def speaker(room_id: str, command: SpeakerCommand, request: Request):
     room_service.states[room_id]["speaker"] = False
     await manager.broadcast(snapshot())
     return {"success": True, "message": "Đã phát cảnh báo"}
+
+
+@app.post("/api/rooms/{room_id}/alarm/mute")
+async def mute_alarm(room_id: str, request: Request):
+    require_room(room_id)
+    require_control(request, room_id)
+    if not smoke_alarm.mute(room_id, request.state.user["username"]):
+        raise HTTPException(409, "Phòng này không có báo động khói")
+    await manager.broadcast(snapshot())
+    return {"success": True, "room": require_room(room_id)}
 
 
 @app.get("/api/system/status")

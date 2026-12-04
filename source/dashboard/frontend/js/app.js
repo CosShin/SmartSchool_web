@@ -3,7 +3,7 @@ import {initSafety} from './camera-safety.js';
 import {initFaceEnrollment} from './face-enrollment.js';
 import {store} from './config.js';
 import {renderLayout} from './layout.js';
-import {api,icon,icons,esc,toast,confirmCommand,updateReadings,dateTime} from './ui.js';
+import {api,icon,icons,esc,toast,confirmCommand,updateReadings,dateTime,canControl} from './ui.js';
 import {startRealtime} from './websocket.js';
 import {renderDashboard,mountDashboard,updateDashboard} from './dashboard.js';
 import {renderRooms,renderRoom,mountRoom,updateRooms,holdMessage} from './rooms.js';
@@ -27,6 +27,7 @@ function shell() {
   const tick=()=>{document.querySelector('#header-clock').textContent=dateTime(new Date(),{second:'2-digit'});};tick();setInterval(tick,1000);
   document.querySelector('#main-content').addEventListener('change',handleChange);
   document.querySelector('#main-content').addEventListener('click',handleClick);
+  document.querySelector('#smoke-alarm-banner').addEventListener('click',handleClick);
   updateHeader();icons();
 }
 
@@ -39,6 +40,12 @@ function updateHeader() {
   document.querySelector('#nav-alert-count').hidden=!alerts;
   document.querySelector('#notification-dot').hidden=!alerts;
   document.querySelector('#connection-banner').hidden=store.connected;
+  const alarms=store.rooms.filter(r=>r.smoke_alarm),banner=document.querySelector('#smoke-alarm-banner');
+  if(!banner.querySelector('[data-pending]')){
+    banner.hidden=!alarms.length;
+    banner.innerHTML=alarms.map(r=>`<div>${icon('flame')}<span><strong>${esc(r.name)}</strong> · Phát hiện khói${r.alarm_muted?' · đã tắt loa':' · loa đang kêu'}</span>${r.alarm_muted?'':`<button class="btn btn-sm btn-light" data-mute-alarm="${r.id}" ${canControl(r)&&store.connected?'':'disabled'}>${icon('volume-x')}Tắt loa</button>`}</div>`).join('');
+    icons();
+  }
   document.querySelector('.sidebar-system strong').textContent=store.connected?'Hệ thống sẵn sàng':'Đang kết nối lại';
   document.querySelector('#room-subnav').querySelectorAll('[data-room-nav]').forEach(el=>{const room=store.rooms.find(r=>r.id===el.dataset.roomNav);if(room){el.querySelector('span').textContent=room.name+' · '+room.class_name.replace('Lớp ','');el.querySelector('.sidebar-room-dot').classList.toggle('offline',!room.online);}});
 }
@@ -92,9 +99,19 @@ async function changeMode(button) {
   finally{delete group.dataset.pending;button.classList.remove('pending');updateRooms();updateReadings();}
 }
 
+async function muteAlarm(button) {
+  // No confirm dialog: silencing the siren must take one tap.
+  const room=store.rooms.find(r=>r.id===button.dataset.muteAlarm);
+  button.disabled=true;button.dataset.pending='true';
+  try {const result=await api(`/rooms/${room.id}/alarm/mute`,{method:'POST'});Object.assign(room,result.room);toast('Đã tắt loa báo khói · '+room.name);}
+  catch(error){toast(error.message,'danger');}
+  finally{delete button.dataset.pending;updateHeader();}
+}
+
 async function handleClick(event) {
   const resolve=event.target.closest('[data-resolve]');if(resolve){await resolveAlert(resolve);return;}
   const mode=event.target.closest('[data-mode]');if(mode){await changeMode(mode);return;}
+  const mute=event.target.closest('[data-mute-alarm]');if(mute){await muteAlarm(mute);return;}
   const button=event.target.closest('[data-speaker]');if(!button)return;
   const room=store.rooms.find(r=>r.id===button.dataset.speaker);
   if(!await confirmCommand('Phát cảnh báo trong phòng?',`Loa cảnh báo tại ${room.name} · ${room.class_name} sẽ phát thông báo.${store.system.mock_mode?' Trong chế độ demo, âm thanh chỉ được mô phỏng.':''}`))return;
